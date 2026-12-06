@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=29">
+<link rel="stylesheet" href="assets/style.css?v=30">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -45,11 +45,20 @@
 </header>
 <main id="top" class="planner">
   <div class="wrap pl-head">
-    <span class="label" data-en="Online tool">Онлайн хэрэгсэл</span>
-    <h1 data-en="Draw your house">Байшингаа зураарай</h1>
-    <p data-en="Draw your rooms with a finger or a mouse, see them in 3D, and send the idea to us. No account needed — the drawing is kept in this browser.">Өрөөнүүдээ хуруугаараа эсвэл хулганаар зураад, 3D-ээр харж, санаагаа бидэнд илгээгээрэй. Бүртгэл хэрэггүй, зураг тань энэ хөтөч дээр хадгалагдана.</p>
+    <div class="pl-intro">
+      <span class="label" data-en="Online tool · free">Онлайн хэрэгсэл · үнэгүй</span>
+      <h1 data-en="Draw your house">Байшингаа зураарай</h1>
+      <p data-en="Draw your rooms with a finger or a mouse, see them in 3D, and send the idea to us. No account needed — the drawing is kept in this browser.">Өрөөнүүдээ хуруугаараа эсвэл хулганаар зураад, 3D-ээр харж, санаагаа бидэнд илгээгээрэй. Бүртгэл хэрэггүй, зураг тань энэ хөтөч дээр хадгалагдана.</p>
+    </div>
+    <ol class="pl-steps">
+      <li><b>01</b><span data-en="Draw the rooms">Өрөөгөө зурна</span><small data-en="Drag on the grid, or start from a template">Тор дээр чирж, эсвэл загвараас эхэлнэ</small></li>
+      <li><b>02</b><span data-en="See it in 3D">3D-ээр харна</span><small data-en="Roof, facade and yard are added for you">Дээвэр, фасад, хашаа автоматаар нэмэгдэнэ</small></li>
+      <li><b>03</b><span data-en="Send it to us">Бидэнд илгээнэ</span><small data-en="We turn it into a code-compliant design">Бид норм дүрэмд нийцсэн зураг болгоно</small></li>
+    </ol>
   </div>
   <div class="wrap pl-app">
+    <div class="pl-main">
+    <div class="pl-work">
     <div class="pl-bar">
       <div class="pl-seg" role="group" aria-label="Горим" data-en-aria="Mode">
         <button type="button" data-mode="draw" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="1.8"/></svg><span data-en="Rooms">Өрөө</span></button>
@@ -74,7 +83,6 @@
     </div>
     <div class="pl-types" id="plTypes" role="group" aria-label="Өрөөний төрөл" data-en-aria="Room type"></div>
     <div class="pl-floors"><div id="plFloors" class="pl-ftabs"></div><button type="button" id="plDelFloor" class="pl-link" hidden></button></div>
-    <div class="pl-main">
       <div class="pl-stage" id="plStage">
         <svg id="plSvg" role="img" aria-label="Байшингийн план" data-en-aria="House plan"></svg>
         <canvas id="pl3d" hidden aria-label="3D харагдац" data-en-aria="3D view"></canvas>
@@ -108,10 +116,11 @@
         </div>
         <p class="pl-hint" id="plHint"></p>
       </div>
+    </div>
       <aside class="pl-side">
         <section class="pl-card">
           <h2 data-en="Selection">Сонголт</h2>
-          <p id="plNone" class="pl-muted" data-en="No room selected. Tap a room to select it.">Өрөө сонгоогүй байна. Өрөөн дээр дарж сонгоно уу.</p>
+          <div id="plNone" class="pl-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l12 8-5.5 1.2L15 19l-2.2 1-2.6-5.7L6 18z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><p class="pl-muted" data-en="No room selected. Tap a room to select it.">Өрөө сонгоогүй байна. Өрөөн дээр дарж сонгоно уу.</p></div>
           <div id="plEdit" hidden>
             <div class="f"><label for="plName" data-en="Name">Нэр</label><input id="plName" autocomplete="off"></div>
             <div class="f"><label for="plType" data-en="Type">Төрөл</label><select id="plType"></select></div>
