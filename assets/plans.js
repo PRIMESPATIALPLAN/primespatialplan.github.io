@@ -25,7 +25,7 @@ window.PSP_PLAN_OPTIONS = {
 };
 
 (function(){
-  function R(t, x, y, w, h){ return {type:t, x:x, y:y, w:w, h:h}; }
+  function R(t, x, y, w, h, mn, en){ return {type:t, x:x, y:y, w:w, h:h, label:mn ? {mn:mn, en:en} : null}; }
   /* "Монгол орны нөхцөлд зориулсан 5 хаусны дизайн" — the studio's concept collection (renders and plans from the presentation sheet) */
   function C(slug, code, en, mn, ld, area, rooms, baths, tags){ var d = 'images/plans/' + slug + '/';
     return {slug:slug, code:code, concept:true, wide:true, title:{mn:en + ' — ' + mn.t, en:en}, lead:{mn:ld.mn, en:ld.en}, spec:{area:area, rooms:rooms, baths:baths, floors:1}, tags:tags,
@@ -39,48 +39,61 @@ window.PSP_PLAN_OPTIONS = {
     C('villa', 'PSP-VIL-180', 'Modern Villa', {t:'орчин үеийн вилла'}, {mn:'Тансаг, орчин үеийн стильтэй хаус.', en:'A premium house in a contemporary style.'}, 180, 4, 3, ['villa', 'modern', 'bigGlass']),
     C('compact', 'PSP-CMP-100', 'Compact House', {t:'авсаархан хаус'}, {mn:'Жижиг, оновчтой шийдэлтэй хаус.', en:'A small house with an efficient layout.'}, 100, 3, 2, ['compact', 'bigGlass'])
   ];
+  /* "Монголд баригдах хаус" — the studio's own ready house projects. Renders, plans and elevations are
+     produced from the same room geometry, so every number on the page matches the drawings. */
   window.PSP_PLANS = [
     {
-      slug:'h100', code:'PSP-H100', sample:true,
-      title:{mn:'Нэг давхар амины сууц, 2 унтлагын өрөө', en:'Single-storey house, 2 bedrooms'},
-      lead:{mn:'Нэг давхарт багтсан, гадна хананы талбай багатай дөрвөлжин хэлбэр. Зочны өрөө, гал тогоо урд талдаа, унтлагын өрөөнүүд коридороор тусгаарлагдсан.',
-            en:'A compact square plan on one level with little exterior wall. Living room and kitchen face the front; bedrooms sit behind a corridor.'},
-      roof:{type:'hip', color:'#2f5d86', mat:'tile'}, facade:'brick', tags:['oneStorey', 'compact', 'storage'],
-      floors:[{rooms:[R('living',0,0,6,5), R('kitchen',6,0,4,5), R('hall',0,5,10,1.5), R('bed',0,6.5,4,3.5), R('bed',4,6.5,3.5,3.5), R('bath',7.5,6.5,2.5,2), R('storage',7.5,8.5,2.5,1.5)]}]
+      slug:'khangai160', code:'PSP-H160', house:true,
+      title:{mn:'Хангай 160: хоёр давхар, 3 унтлагын өрөө', en:'Khangai 160: two storeys, 3 bedrooms'},
+      lead:{mn:'Бараг дөрвөлжин суурьтай хоёр давхар нь ижил талбайтай нэг давхраас гадна гадаргуу багатай тул дулаанаа сайн хадгална. Эгц дээвэр цас хуримтлуулахгүй.', en:'Two storeys on a nearly square footprint have less outside surface than one storey of the same area, so the house holds heat better. The steep roof sheds snow.'},
+      roof:{type:'gable', color:'#2b2d31', mat:'seam', pitch:38}, facade:'timber', cladding:{mn:'Доод давхар цагаан шавардлага, дээд давхар хар мод', en:'White render below, black timber above'}, tags:['twoStorey', 'study', 'twoBaths', 'vestibule', 'steepRoof'],
+      dims:{w:10.32, d:9.12, h:11.0},
+      floors:[{rooms:[R('living',0,3.8,5.4,4.6,'Зочны өрөө','Living room'), R('kitchen',0,0,5.4,3.8,'Гал тогоо, хоолны өрөө','Kitchen, dining'), R('hall',5.4,6.6,2.1,1.8,'Тамбур','Vestibule'), R('storage',7.5,6.6,2.1,1.8,'Техник','Plant'), R('hall',5.4,3.4,4.2,3.2,'Үүдний өрөө','Entry hall'), R('bath',5.4,0,2.1,3.4,'АЦӨ 1','Bath 1'), R('hall',7.5,0,2.1,3.4,'Шат','Stair')]},
+        {rooms:[R('bed',0,4.6,4.6,3.8,'Унтлагын өрөө 2','Bedroom 2'), R('bed',4.6,4.6,5,3.8,'Мастер унтлага','Master bedroom'), R('hall',3.4,3.4,6.2,1.2,'Коридор','Hall'), R('bed',0,0,3.4,4.6,'Унтлагын өрөө 3','Bedroom 3'), R('bath',3.4,0,2.1,3.4,'АЦӨ 2','Bath 2'), R('study',5.5,0,2,3.4,'Ажлын өрөө','Study'), R('hall',7.5,0,2.1,3.4,'Шат','Stair')]}]
     },
     {
-      slug:'h150', code:'PSP-H150', sample:true,
-      title:{mn:'Нэг давхар амины сууц, гаражтай', en:'Single-storey house with garage'},
-      lead:{mn:'Нэг давхарт 2 унтлагын өрөө, 2 ариун цэврийн өрөөтэй. Гаражаас жижиг үүдний өрөөгөөр дамжин шууд гал тогоо руу орно.',
-            en:'Two bedrooms and two bathrooms on one level, with a small mud room linking the garage straight to the kitchen.'},
-      roof:{type:'gable', color:'#2b2d31', mat:'seam'}, facade:'cedar', tags:['oneStorey', 'garage', 'mudroom', 'twoBaths'],
-      floors:[{rooms:[R('living',0,0,6.5,5), R('kitchen',6.5,0,4,4), R('hall',10.5,0,1.5,4), R('garage',12,0,4,7), R('hall',6.5,4,2,6), R('bed',0,5,4,5), R('bath',4,5,2.5,2.5), R('storage',4,7.5,2.5,2.5), R('bed',8.5,4,3.5,3.5), R('bath',8.5,7.5,3.5,2.5)]}]
+      slug:'tal100', code:'PSP-H100', house:true,
+      title:{mn:'Тал 100: нэг давхар, 3 унтлагын өрөө', en:'Tal 100: single storey, 3 bedrooms'},
+      lead:{mn:'Тал нутгийн нам, урт дүрстэй байшин. Унтлагын өрөөнүүд хойд талдаа коридороор тусгаарлагдаж, том цонхтой зочны өрөө урагшаа нээгдэнэ.', en:'A low, long house for open steppe. Bedrooms sit to the north behind a corridor while the living room opens south through a large window.'},
+      roof:{type:'gable', color:'#2b2d31', mat:'seam', pitch:24}, facade:'wood', cladding:{mn:'Босоо модон өнгөлгөө, чулуун цоколь', en:'Vertical timber cladding, stone plinth'}, tags:['oneStorey', 'wood', 'vestibule', 'southSun'],
+      dims:{w:12.72, d:9.12, h:6.2},
+      floors:[{rooms:[R('living',0,4.4,5.4,4,'Зочны өрөө','Living room'), R('kitchen',5.4,4.4,3.4,4,'Гал тогоо','Kitchen'), R('hall',8.8,6.6,1.8,1.8,'Тамбур','Vestibule'), R('storage',10.6,6.6,1.4,1.8,'Техник','Plant'), R('hall',8.8,4.4,3.2,2.2,'Үүдний өрөө','Entry hall'), R('hall',3.4,3.2,8.6,1.2,'Коридор','Corridor'), R('bed',0,0,3.4,4.4,'Унтлагын өрөө 1','Bedroom 1'), R('bath',3.4,0,2.2,3.2,'АЦӨ','Bath'), R('bed',5.6,0,3.2,3.2,'Унтлагын өрөө 2','Bedroom 2'), R('bed',8.8,0,3.2,3.2,'Унтлагын өрөө 3','Bedroom 3')]}]
     },
     {
-      slug:'h180', code:'PSP-H180', sample:true,
-      title:{mn:'Хоёр давхар амины сууц, гаражтай', en:'Two-storey house with garage'},
-      lead:{mn:'Доод давхарт зочны өрөө, гал тогоо, ажлын өрөө, гараж; дээд давхарт 3 унтлагын өрөө, тагттай. Газрын талбай бага шаардана.',
-            en:'Living room, kitchen, study and garage downstairs; three bedrooms and a balcony upstairs. Needs a small plot.'},
-      roof:{type:'hip', color:'#8e3b2e', mat:'tile'}, facade:'auto', tags:['twoStorey', 'garage', 'balcony', 'study', 'twoBaths'],
-      floors:[
-        {rooms:[R('living',0,0,6,5), R('kitchen',6,0,4,3.5), R('hall',6,3.5,2,3.5), R('bath',8,3.5,2,2), R('storage',8,5.5,2,1.5), R('garage',10,0,4,7), R('study',0,5,4,3), R('hall',4,5,2,3)]},
-        {rooms:[R('bed',0,0,4.5,4), R('bed',4.5,0,4,4), R('bath',8.5,0,2.5,2.5), R('hall',0,4,10,1.5), R('bed',0,5.5,5,3.5), R('balcony',5,5.5,3,2), R('storage',8.5,2.5,2.5,1.5)]}
-      ]
+      slug:'selbe233', code:'PSP-H233', house:true,
+      title:{mn:'Сэлбэ 233: орчин үеийн хоёр давхар', en:'Selbe 233: contemporary two-storey'},
+      lead:{mn:'Олон хүүхэдтэй, эсвэл гэрээсээ ажилладаг айлд: 4 унтлагын өрөө, ажлын өрөө, 3 АЦӨ, угаалгын өрөө, байшинтай холбоотой гараж.', en:'For larger families or working from home: four bedrooms, a study, three bathrooms, a laundry and an attached garage.'},
+      roof:{type:'flat'}, facade:'stone', cladding:{mn:'Чулуун өнгөлгөө, цагаан шавардлага', en:'Stone cladding and white render'}, tags:['twoStorey', 'garage', 'study', 'modern', 'bigGlass', 'vestibule'],
+      dims:{w:16.32, d:9.72, h:7.2},
+      floors:[{rooms:[R('living',0,4,6,5,'Зочны өрөө','Living room'), R('kitchen',0,0,6,4,'Гал тогоо, хоолны өрөө','Kitchen, dining'), R('hall',6,7.2,2.4,1.8,'Тамбур','Vestibule'), R('study',8.4,5.6,3,3.4,'Ажлын өрөө','Study'), R('hall',6,3.4,2.4,3.8,'Үүдний өрөө','Entry hall'), R('hall',8.4,3.4,3,2.2,'Коридор','Hall'), R('bath',6,0,1.6,3.4,'АЦӨ 1','Bath 1'), R('storage',7.6,0,1.7,3.4,'Техник','Plant'), R('hall',9.3,0,2.1,3.4,'Шат','Stair'), R('garage',11.4,2.4,4.2,6.6,'Гараж','Garage')]},
+        {rooms:[R('bed',0,4.8,5,4.2,'Унтлагын өрөө 2','Bedroom 2'), R('bed',5,4.8,3.2,4.2,'Унтлагын өрөө 3','Bedroom 3'), R('bed',8.2,4.8,3.2,4.2,'Унтлагын өрөө 4','Bedroom 4'), R('hall',4,3.4,7.4,1.4,'Коридор','Hall'), R('bed',0,0,4,4.8,'Мастер унтлага','Master bedroom'), R('bath',4,0,2,3.4,'АЦӨ 2','Ensuite'), R('bath',6,0,1.8,3.4,'АЦӨ 3','Bath 3'), R('storage',7.8,0,1.5,3.4,'Угаалга, хувцас','Laundry'), R('hall',9.3,0,2.1,3.4,'Шат','Stair')]}]
+    },
+    {
+      slug:'ger64', code:'PSP-H64', house:true,
+      title:{mn:'Гэр 64: анхны байшин', en:'Ger 64: a first house'},
+      lead:{mn:'Гэрээс байшинд шилжих өрхөд зориулсан, багахан хашаанд багтах авсаархан төлөвлөлт. Тамбур хүйтнийг тогтоож, зочны өрөө, гал тогоо урд нар луу харна.', en:'A compact plan for families moving from a ger into a house, sized for a small khashaa plot. The vestibule keeps the cold out; living room and kitchen face the southern sun.'},
+      roof:{type:'gable', color:'#2b2d31', mat:'seam', pitch:32}, facade:'plaster', cladding:{mn:'Цагаан шавардлага, хар модон булан', en:'White render with a larch corner'}, tags:['oneStorey', 'compact', 'vestibule', 'southSun'],
+      dims:{w:9.12, d:8.52, h:6.8},
+      floors:[{rooms:[R('living',3,3.4,5.4,4.4,'Зочны өрөө, гал тогоо','Living, kitchen'), R('hall',0,6,3,1.8,'Тамбур','Vestibule'), R('hall',0,3.4,3,2.6,'Коридор','Hall'), R('bath',0,-0,1.9,3.4,'АЦӨ','Bath'), R('bed',1.9,-0,3.2,3.4,'Унтлагын өрөө 1','Bedroom 1'), R('bed',5.1,-0,3.3,3.4,'Унтлагын өрөө 2','Bedroom 2')]}]
+    },
+    {
+      slug:'tuul168', code:'PSP-H168', house:true,
+      title:{mn:'Туул 168: гаражтай, нэг давхар', en:'Tuul 168: single storey with garage'},
+      lead:{mn:'Гараж байшинтай нэг дээвэр дор тул өвөл гадагш гарахгүй машиндаа суудаг. Мастер унтлага өөрийн АЦӨ-тэй, техникийн өрөө гараж талдаа тусдаа.', en:'The garage shares the roof with the house, so in winter you reach the car without going outside. Master suite with its own bathroom; plant room kept on the garage side.'},
+      roof:{type:'gable', color:'#5a4034', mat:'seam', pitch:20}, facade:'brick', cladding:{mn:'Бараан тоосго, шинэсэн өнгөлгөө', en:'Dark brick with larch cladding'}, tags:['oneStorey', 'garage', 'twoBaths', 'vestibule'],
+      dims:{w:19.32, d:9.72, h:6.0},
+      floors:[{rooms:[R('living',0,4.4,6,4.6,'Зочны өрөө','Living room'), R('kitchen',6,4.4,4.2,4.6,'Гал тогоо','Kitchen'), R('hall',10.2,7.2,1.8,1.8,'Тамбур','Vestibule'), R('bath',12,7.2,2.4,1.8,'Зочны АЦӨ','WC'), R('hall',10.2,4.4,4.2,2.8,'Үүдний өрөө','Entry hall'), R('hall',4,3.2,10.4,1.2,'Коридор','Corridor'), R('bed',0,0,4,4.4,'Мастер унтлага','Master bedroom'), R('bath',4,0,2,3.2,'АЦӨ 1','Ensuite'), R('bed',6,0,3.2,3.2,'Унтлагын өрөө 2','Bedroom 2'), R('bath',9.2,0,2,3.2,'АЦӨ 2','Bath'), R('bed',11.2,0,3.2,3.2,'Унтлагын өрөө 3','Bedroom 3'), R('garage',14.4,2.6,4.2,6.4,'Гараж','Garage'), R('storage',14.4,-0,4.2,2.6,'Техникийн өрөө','Plant room')]}]
     }
   ];
-  /* images are generated per plan: exterior renders, elevation, 3D cut, and plan sheets per floor */
   window.PSP_PLANS.forEach(function(p){
-    if(p.images) return;
     var d = 'images/plans/' + p.slug + '/';
     p.images = [
-      {src:d + 'persp.jpg', b:{mn:'3D —', en:'3D —'}, cap:{mn:'Хүний нүдний өндрөөс', en:'Eye-level view'}},
-      {src:d + 'ext-1.jpg', b:{mn:'3D —', en:'3D —'}, cap:{mn:'Урд, баруун талаас', en:'Front right view'}},
-      {src:d + 'ext-2.jpg', b:{mn:'3D —', en:'3D —'}, cap:{mn:'Ар, зүүн талаас', en:'Rear left view'}},
-      {src:d + 'front.jpg', b:{mn:'Фасад —', en:'Elevation —'}, cap:{mn:'Урд фасад', en:'Front elevation'}},
-      {src:d + 'cut-1.jpg', b:{mn:'3D зүсэлт —', en:'3D cut —'}, cap:{mn:'1-р давхар', en:'Ground floor'}}
-    ];
-    if(p.floors.length > 1) p.images.push({src:d + 'cut-2.jpg', b:{mn:'3D зүсэлт —', en:'3D cut —'}, cap:{mn:'2-р давхар', en:'First floor'}});
-    p.sheets = p.floors.map(function(_, i){ return {src:d + 'plan-' + (i + 1) + '.png', cap:i ? {mn:'2-р давхрын план', en:'First floor plan'} : {mn:'1-р давхрын план', en:'Ground floor plan'}}; });
+      {src:d + 'day.webp', b:{mn:'3D —', en:'3D —'}, cap:{mn:'Гадна төрх', en:'Exterior'}},
+      {src:d + 'entry.webp', b:{mn:'3D —', en:'3D —'}, cap:{mn:'Орц', en:'Entrance'}}
+    ].concat(p.floors.map(function(_, i){ return {src:d + 'cut-' + (i + 1) + '.webp', b:{mn:'3D зүсэлт —', en:'3D cut —'}, cap:i ? {mn:'2-р давхар', en:'First floor'} : {mn:'1-р давхар', en:'Ground floor'}}; }))
+     .concat([{src:d + 'elev-s.webp', fit:true, b:{mn:'Фасад —', en:'Elevation —'}, cap:{mn:'Урд', en:'South'}}, {src:d + 'elev-w.webp', fit:true, b:{mn:'Фасад —', en:'Elevation —'}, cap:{mn:'Баруун', en:'West'}}]);
+    p.sheets = p.floors.map(function(_, i){ return {src:d + 'plan-' + (i + 1) + '.webp', cap:i ? {mn:'2-р давхрын план', en:'First floor plan'} : {mn:'1-р давхрын план', en:'Ground floor plan'}}; });
+    p.note = {mn:'Эскизийн шатны төсөл. Ажлын зургийг таны газар, инженер-геологийн дүгнэлтэд тохируулж, мөрдөгдөж буй норм дүрмийн дагуу боловсруулна.', en:'Sketch-stage project. Working drawings are adapted to your plot and soil report and prepared to the building codes in force.'};
   });
-  window.PSP_PLANS = CONCEPTS.concat(window.PSP_PLANS);
+  window.PSP_PLANS = window.PSP_PLANS.concat(CONCEPTS);
 })();

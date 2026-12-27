@@ -6,7 +6,16 @@
     hall:{mn:'Коридор', en:'Hall'}, study:{mn:'Ажлын өрөө', en:'Study'}, storage:{mn:'Агуулах', en:'Storage'}, garage:{mn:'Гарааш', en:'Garage'}, balcony:{mn:'Тагт', en:'Balcony'}};
   var TAG = {modern:{mn:'Орчин үеийн', en:'Modern'}, minimal:{mn:'Минимал', en:'Minimal'}, highCeiling:{mn:'Өндөр тааз', en:'High ceilings'}, family:{mn:'Гэр бүлд', en:'Family'}, bigGlass:{mn:'Том цонх', en:'Large glazing'}, wood:{mn:'Модон элемент', en:'Timber details'}, nature:{mn:'Байгальд ойр', en:'Close to nature'}, villa:{mn:'Тансаг', en:'Premium'}, terrace:{mn:'Террас', en:'Terrace'},oneStorey:{mn:'Нэг давхар', en:'Single storey'}, twoStorey:{mn:'Хоёр давхар', en:'Two storeys'}, compact:{mn:'Авсаархан', en:'Compact'},
     storage:{mn:'Агуулахтай', en:'Storage room'}, garage:{mn:'Гараж', en:'Garage'}, mudroom:{mn:'Үүдний өрөө', en:'Mud room'}, twoBaths:{mn:'2 АЦӨ', en:'2 bathrooms'},
-    balcony:{mn:'Тагт', en:'Balcony'}, study:{mn:'Ажлын өрөө', en:'Home office'}};
+    balcony:{mn:'Тагт', en:'Balcony'}, study:{mn:'Ажлын өрөө', en:'Home office'}, vestibule:{mn:'Тамбуртай', en:'Vestibule'}, southSun:{mn:'Урд нарны цонх', en:'South glazing'}, steepRoof:{mn:'Эгц дээвэр', en:'Steep roof'}};
+  /* what makes the houses suit Mongolia: our proposed build-up, confirmed per plot in the working drawings */
+  var BUILD = [
+    [{mn:'Гадна хана', en:'External wall'}, {mn:'250 мм блок, гадна талдаа 200 мм орчим хөвөн дулаалга, өнгөлгөө', en:'250 mm block, about 200 mm mineral wool outside, cladding'}],
+    [{mn:'Дээвэр', en:'Roof'}, {mn:'300 мм-ээс багагүй дулаалга, агаарын завсар', en:'300 mm insulation or more, ventilated gap'}],
+    [{mn:'Цонх', en:'Windows'}, {mn:'3 давхар шилтэй; том цонх урагш, хойд талд жижиг', en:'Triple glazed; large to the south, small to the north'}],
+    [{mn:'Орц', en:'Entrance'}, {mn:'Хоёр хаалгатай тамбур, саравчтай', en:'Two-door vestibule under a canopy'}],
+    [{mn:'Суурь', en:'Foundation'}, {mn:'Гүнийг инженер-геологийн дүгнэлт, хөрсний хөлдөлтөөр тооцно', en:'Depth set by the soil report and local frost depth'}],
+    [{mn:'Халаалт', en:'Heating'}, {mn:'Техникийн хэсэгтэй: төвийн шугам, цахилгаан эсвэл хийн зуух', en:'Plant space for district heat, electric or gas boiler'}]
+  ];
   var RMAT = {seam:{mn:'төмөр хавтан', en:'standing seam metal'}, tile:{mn:'металл ваар', en:'metal tile'}, shingle:{mn:'битум ширгэл', en:'asphalt shingles'}};
   var FAC = {auto:{mn:'Тоосго + шавардлага', en:'Brick + render'}, plaster:{mn:'Шавардлага', en:'Render'}, brick:{mn:'Тоосго', en:'Brick'}, wood:{mn:'Модон өнгөлгөө', en:'Timber cladding'}, timber:{mn:'Хар мод, чулуун булан', en:'Dark timber, stone corners'}, cedar:{mn:'Хүрэн мод, чулуун булан', en:'Cedar, stone corners'}, metal:{mn:'Металл фасад', en:'Metal cladding'}, metalLight:{mn:'Металл фасад', en:'Metal cladding'}, stone:{mn:'Чулуун өнгөлгөө', en:'Stone cladding'}};
   var ROOF = {shed:{mn:'Нэг налуу', en:'Mono-pitch'}, gable:{mn:'Хоёр налуу', en:'Gable'}, hip:{mn:'Дөрвөн налуу', en:'Hip'}, flat:{mn:'Хавтгай', en:'Flat'}};
@@ -35,6 +44,7 @@
         r.b[0] = Math.min(r.b[0], x.x); r.b[1] = Math.min(r.b[1], x.y); r.b[2] = Math.max(r.b[2], x.x + x.w); r.b[3] = Math.max(r.b[3], x.y + x.h); });
       r.perFloor.push(fl); });
     r.total = r.living + r.garage; r.w = r.b[2] - r.b[0] + .25; r.d = r.b[3] - r.b[1] + .25;
+    if(p.dims){ r.w = p.dims.w; r.d = p.dims.d; r.height = p.dims.h; return r; }
     /* height from the same model the 3D renders use: plinth .3 m, 3 m storeys, 30° roof over the top floor */
     var top = p.floors[p.floors.length - 1].rooms.filter(function(x){ return x.type !== 'balcony'; }), tb = [1e9, 1e9, -1e9, -1e9];
     top.forEach(function(x){ tb[0] = Math.min(tb[0], x.x); tb[1] = Math.min(tb[1], x.y); tb[2] = Math.max(tb[2], x.x + x.w); tb[3] = Math.max(tb[3], x.y + x.h); });
@@ -68,9 +78,11 @@
       [['feat', 'sortF'], ['asc', 'sortA'], ['desc', 'sortD']].forEach(function(o){ var op = el('option', null, s(o[1]), sel); op.value = o[0]; if(F.sort === o[0]) op.selected = true; });
       sel.onchange = function(){ F.sort = this.value; render(); };
     }
+    var cg = document.getElementById('plConcepts');
     function render(){
       bar(); grid.innerHTML = '';
-      var list = PLANS.map(function(p){ return {p:p, st:stats(p)}; }).filter(function(x){
+      if(cg){ cg.innerHTML = ''; PLANS.filter(function(p){ return p.concept; }).forEach(function(p){ card(p, cg); }); }
+      var list = PLANS.filter(function(p){ return !cg || !p.concept; }).map(function(p){ return {p:p, st:stats(p)}; }).filter(function(x){
         if(F.floors !== 'all' && x.st.floors !== +F.floors) return false;
         if(F.beds === '2' && x.st.beds !== 2) return false; if(F.beds === '3' && x.st.beds < 3) return false;
         if(F.garage === 'yes' && !x.st.garage) return false; return true; });
@@ -125,7 +137,7 @@
     function edit(){ try{ sessionStorage.setItem('psp-load', JSON.stringify({floors:p.floors, roof:p.roof, facade:p.facade, code:p.code})); }catch(x){} location.href = 'planner.html'; }
     function gallery(){
       var main = document.getElementById('ppMain'), th = document.getElementById('ppThumbs'), im = p.images[gi];
-      main.querySelector('img').src = im.src; main.querySelector('img').alt = t(im.cap); document.getElementById('ppCap').textContent = t(im.b) + ' ' + t(im.cap) + '  ·  ' + (gi + 1) + '/' + p.images.length;
+      main.querySelector('img').src = im.src; main.classList.toggle('fit', !!im.fit); main.querySelector('img').alt = t(im.cap); document.getElementById('ppCap').textContent = t(im.b) + ' ' + t(im.cap) + '  ·  ' + (gi + 1) + '/' + p.images.length;
       th.innerHTML = ''; p.images.forEach(function(x, k){ var b = el('button', k === gi ? 'on' : '', null, th); b.type = 'button'; b.setAttribute('aria-label', t(x.cap)); var i = el('img', null, null, b); i.src = x.src; i.alt = ''; b.onclick = function(){ gi = k; gallery(); }; });
     }
     function render(){
@@ -146,7 +158,7 @@
         var fc = el('figcaption', null, null, f); el('b', null, t(x.cap), fc); el('span', null, fmt(st.perFloor[i]) + ' ' + s('m2'), fc);
         if(!p.floors) return;
         var ul = el('ul', 'pprooms', null, f);
-        p.floors[i].rooms.forEach(function(r){ var li = el('li', null, null, ul); el('span', null, t(RT[r.type]), li); el('span', null, fmt(r.w) + ' × ' + fmt(r.h) + ' м', li); el('b', null, fmt(r.w * r.h) + ' ' + s('m2'), li); }); });
+        p.floors[i].rooms.forEach(function(r){ var li = el('li', null, null, ul); el('span', null, t(r.label || RT[r.type]), li); el('span', null, fmt(r.w) + ' × ' + fmt(r.h) + ' м', li); el('b', null, fmt(r.w * r.h) + ' ' + s('m2'), li); }); });
       /* spec table */
       var sp = document.getElementById('ppSpecs'); sp.innerHTML = '';
       var blocks = st.spec ? [
@@ -159,8 +171,10 @@
           .concat(st.garage ? [[s('garageA'), fmt(st.garage) + ' ' + s('m2')]] : []).concat(st.balcony ? [[s('balcony'), fmt(st.balcony) + ' ' + s('m2')]] : [])],
         [{mn:'Өрөө', en:'Rooms'}, [[s('beds'), st.beds], [s('baths'), st.baths], [s('garage'), st.garage ? s('yes') : s('no')]]],
         [{mn:'Хэмжээ', en:'Dimensions'}, [[s('floors'), st.floors], [s('w'), fmt(st.w) + ' м'], [s('d'), fmt(st.d) + ' м'], [s('h'), '≈ ' + fmt(st.height) + ' м'], [s('fh'), '3.0 м']]],
-        [{mn:'Дээвэр ба суурь', en:'Roof and foundation'}, [[s('roof'), t(ROOF[p.roof.type]) + (p.roof.mat ? ', ' + t(RMAT[p.roof.mat]) : '')], [P.lang === 'en' ? 'Facade' : 'Фасад', t(FAC[p.facade || 'auto'])], [s('pitch'), p.roof.type === 'flat' ? '—' : '30°'], [s('found'), OPT.foundations.map(t).join(', ')]]]
+        [{mn:'Дээвэр ба суурь', en:'Roof and foundation'}, [[s('roof'), t(ROOF[p.roof.type]) + (p.roof.mat ? ', ' + t(RMAT[p.roof.mat]) : '')], [P.lang === 'en' ? 'Facade' : 'Фасад', t(p.cladding || FAC[p.facade || 'auto'])], [s('pitch'), p.roof.type === 'flat' ? '—' : (p.roof.pitch || 30) + '°'], [s('found'), OPT.foundations.map(t).join(', ')]]]
       ];
+      var bs = document.getElementById('ppBuildSec'); if(bs){ bs.hidden = !p.house; var bl = document.getElementById('ppBuild'); bl.innerHTML = '';
+        BUILD.forEach(function(b){ var c = el('div', null, null, bl); el('h3', null, t(b[0]), c); el('p', null, t(b[1]), c); }); }
       blocks.forEach(function(bk){ var d = el('div', 'ppspec', null, sp); el('h3', null, t(bk[0]), d); var dl = el('dl', null, null, d);
         bk[1].forEach(function(row){ var r = el('div', null, null, dl); el('dt', null, row[0], r); el('dd', null, String(row[1]), r); }); });
       var tg = document.getElementById('ppTags'); tg.innerHTML = ''; p.tags.forEach(function(k){ el('span', 'pptag', t(TAG[k]), tg); });

@@ -5,6 +5,7 @@
 <script>try{if(localStorage.getItem('psp-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime Spatial Plan</title>
+<meta property="og:image" content="https://primespatialplan.github.io/images/home/5-building.webp">
 <meta name="description" content="Prime Spatial Plan — амины орон сууц, таунхаус, орон сууцны барилгын зураг төсөл, интерьер дизайн, төлөвлөлт. Улаанбаатар, Монгол.">
 <meta property="og:title" content="Prime Spatial Plan">
 <meta property="og:description" content="Газраас гэр хүртэл. Архитектур · Зураг төсөл · Төлөвлөлт. Улаанбаатар, Монгол.">
@@ -15,34 +16,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Onest:wght@400;500;600&display=swap">
 <style>
-/* Layout: a full-screen voyage through the four stages of a project, from the land to a lit home.
-   Painted canvas scenes, a portal that previews the next stage and zooms into it, a huge condensed
-   title bottom-left and a data panel bottom-right. Dark by default, with a light 'printed paper' theme. */
+/* Layout: one building photographed at the five stages of a project, full screen, cross-fading in place.
+   Condensed title bottom-left, data panel bottom-right, the next stage as a small picture on the right. */
 :root{
   color-scheme:dark;
-  --ink:#F4F1EC; --dim:rgba(244,241,236,.62); --line:rgba(244,241,236,.22); --glass:rgba(20,20,26,.32);
+  --ink:#F4F1EC; --dim:rgba(244,241,236,.8); --line:rgba(244,241,236,.22); --glass:rgba(20,20,26,.32);
   --brand:#F7991E; --bg:#0B0B0F; --on-ink:#111; --cube:#F4F1EC; --cube-edge:#0B0B0F;
   --pill-line:rgba(255,255,255,.12); --pill-hover:rgba(255,255,255,.22); --halo:rgba(0,0,0,.45); --portal-line:rgba(236,232,225,.55);
   --enter-bg:rgba(255,255,255,.18); --enter-line:rgba(255,255,255,.4);
-  --shade:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);
+  --shade:linear-gradient(90deg,rgba(8,9,12,.5) 0%,rgba(8,9,12,.12) 11%,rgba(8,9,12,0) 20%),linear-gradient(180deg,rgba(8,9,12,.42) 0%,rgba(8,9,12,0) 15%,rgba(8,9,12,0) 56%,rgba(8,9,12,.8) 100%);
   --shade-m:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 48%,rgba(8,9,12,.82) 70%,rgba(8,9,12,.92) 100%);
   --f:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --f-title:"Oswald","Arial Narrow","Roboto Condensed",Impact,sans-serif;
 }
-:root[data-theme="light"]{
-  color-scheme:light;
-  --ink:#16171B; --dim:rgba(22,23,27,.62); --line:rgba(22,23,27,.2); --glass:rgba(255,255,255,.6);
-  --bg:#EEECE8; --on-ink:#F4F2EE; --cube:#111111; --cube-edge:#FFFFFF;
-  --pill-line:rgba(22,23,27,.14); --pill-hover:rgba(255,255,255,.9); --halo:rgba(255,255,255,.7); --portal-line:rgba(22,23,27,.5);
-  --enter-bg:rgba(255,255,255,.6); --enter-line:rgba(22,23,27,.3);
-  --shade:linear-gradient(180deg,rgba(238,236,232,.6) 0%,rgba(238,236,232,0) 22%,rgba(238,236,232,0) 55%,rgba(238,236,232,.8) 100%);
-  --shade-m:linear-gradient(180deg,rgba(238,236,232,.6) 0%,rgba(238,236,232,0) 18%,rgba(238,236,232,0) 48%,rgba(238,236,232,.88) 70%,rgba(238,236,232,.95) 100%);
-}
 :root.scene-light{
-  --ink:#16171B; --dim:rgba(22,23,27,.66); --line:rgba(22,23,27,.2); --glass:rgba(255,255,255,.62); --on-ink:#F4F2EE;
+  --ink:#16171B; --dim:rgba(22,23,27,.78); --line:rgba(22,23,27,.2); --glass:rgba(255,255,255,.62); --on-ink:#F4F2EE;
   --pill-line:rgba(22,23,27,.14); --pill-hover:rgba(255,255,255,.92); --halo:rgba(255,255,255,.7); --portal-line:rgba(22,23,27,.45);
   --enter-bg:rgba(255,255,255,.65); --enter-line:rgba(22,23,27,.3);
-  --shade:linear-gradient(180deg,rgba(244,243,239,.55) 0%,rgba(244,243,239,0) 20%,rgba(244,243,239,0) 58%,rgba(244,243,239,.78) 100%);
+  --shade:linear-gradient(180deg,rgba(236,236,234,.55) 0%,rgba(236,236,234,0) 20%,rgba(236,236,234,0) 52%,rgba(236,236,234,.88) 100%);
   --shade-m:linear-gradient(180deg,rgba(244,243,239,.6) 0%,rgba(244,243,239,0) 18%,rgba(244,243,239,0) 48%,rgba(244,243,239,.88) 70%,rgba(244,243,239,.95) 100%);
 }
 .ui{transition:opacity .8s ease,color .5s ease}
@@ -53,10 +44,10 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 
-canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
-#bg{transform-origin:50% 60%;animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.045)}}
-#fx{z-index:3;pointer-events:none}
+#bg{position:fixed;inset:0;overflow:hidden}
+#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:0;transition:opacity 1.1s ease}
+#bg img.on{opacity:1}
+#bg img:not([src]){display:none}
 .shade{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:var(--shade)}
 
@@ -86,7 +77,7 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lang{display:inline-flex;padding:3px;gap:2px}
 .lang button{border:0;background:none;padding:5px 9px;border-radius:999px;font-size:.74rem;font-weight:600;color:var(--dim);cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
-@media (max-width:640px){.pill.opt{display:none}.mark span{display:none}}
+@media (max-width:640px){.pills>a.pill{display:none}.pills .mnav{display:block}.mark span{display:none}}
 
 /* stage list */
 .stages{position:absolute;left:max(24px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);
@@ -106,39 +97,36 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
 .portal-wrap{position:absolute;right:max(32px,env(safe-area-inset-right,0px));top:44%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
 .portal-head{display:flex;justify-content:space-between;width:100%;font-size:.72rem;color:var(--dim);letter-spacing:.04em}
 .portal-head b{color:var(--ink);font-weight:600}
-.portal{position:relative;width:clamp(140px,13vw,200px);aspect-ratio:.86;border-radius:30px;overflow:hidden;padding:0;cursor:pointer;
+.portal{position:relative;width:clamp(170px,16vw,240px);aspect-ratio:4/3;border-radius:6px;overflow:hidden;padding:0;cursor:pointer;
   background:#1a1d23;border:1.5px solid var(--portal-line);
-  box-shadow:0 0 0 7px var(--halo),0 0 0 8px var(--line),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(247,153,30,.14);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+  box-shadow:0 18px 44px -18px rgba(0,0,0,.6);
+  transition:border-color .3s}
+.portal:hover{border-color:var(--brand)}
 .portal::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%);box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
-.portal:hover{transform:scale(1.04);border-color:#F7991E;box-shadow:0 0 0 7px var(--halo),0 0 0 8px rgba(247,153,30,.4),0 30px 70px rgba(0,0,0,.6),0 0 80px rgba(247,153,30,.28)}
-.portal canvas{width:100%;height:100%;display:block}
-.enter{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
-  border:0;background:none;cursor:pointer;font-size:.72rem;font-weight:500}
-.enter i{width:46px;height:46px;border-radius:50%;background:var(--enter-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border:1px solid var(--enter-line);display:grid;place-items:center;transition:transform .25s}
-.enter i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.enter:hover i{transform:scale(1.12)}
-.portal-wrap .gap{height:22px}
+
+.portal img{width:100%;height:100%;display:block;object-fit:cover;object-position:60% 45%}
 
 /* title */
 .title{position:absolute;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));max-width:62vw}
 .title p{font-size:clamp(.9rem,1.3vw,1.05rem);color:var(--dim);margin:0 0 4px 4px;max-width:46ch}
 .title .mdesc{display:none;font-size:.85rem;line-height:1.45;color:var(--ink);opacity:.85;margin-bottom:10px}
 .title h1{margin:0;font-family:var(--f-title);font-weight:600;text-transform:uppercase;line-height:.82;letter-spacing:-.01em;
-  font-size:clamp(4.2rem,15vw,13.5rem);white-space:nowrap}
+  font-size:clamp(3.6rem,11vw,10rem);white-space:nowrap}
 .title h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(40%);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 
 /* data panel */
-.panel{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));width:min(320px,32vw);
+.panel{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));width:min(340px,34vw);
   display:flex;flex-direction:column;font-size:.8rem}
 .panel div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding-block:9px;border-top:1px solid var(--line)}
 .panel dt{color:var(--dim);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding-top:1px}
 .panel dd{margin:0;line-height:1.4}
 .panel dl{margin:0}
-.panel .cta{margin-top:12px;align-self:flex-start}
+.panel .ctas,.ctas{display:flex;border:0;padding:0;flex-wrap:wrap;gap:8px;margin-top:16px}.panel{padding:0}.ctas .pill{white-space:nowrap;padding:12px 18px;font-size:.88rem}.cta-main{background:var(--brand);border-color:var(--brand);color:#111}.cta-main:hover{background:#ffad3f}.title .ctas.m{display:none}
+.mnav{display:none;position:relative}.mnav summary{list-style:none;min-height:40px}.mnav summary::-webkit-details-marker{display:none}
+.mnav>div{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;padding:8px;border-radius:12px;background:#141519;color:#F4F1EC;border:1px solid rgba(255,255,255,.14);display:grid;z-index:9}
+.mnav>div a{padding:12px 14px;border-radius:8px;text-decoration:none;font-weight:500}
 @media (max-width:860px){
   .stages{top:auto;bottom:auto;left:0;right:0;transform:none;top:calc(70px + env(safe-area-inset-top,0px));flex-direction:row;justify-content:center;gap:14px}
   .stages button span{display:none}
@@ -146,12 +134,11 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
   .panel{display:none}
   .title{max-width:none;right:20px}
   .portal-wrap{top:calc(150px + env(safe-area-inset-top,0px));right:16px;transform:none;gap:6px}
-  .portal{width:92px;border-radius:20px}
+  .portal{width:104px}
   .portal-head{font-size:.62rem;flex-direction:column;align-items:center;gap:2px}
-  .portal-wrap .gap{height:14px}
-  .enter i{width:38px;height:38px}
   .shade{background:var(--shade-m)}
   .title .mdesc{display:block}
+  .title .ctas.m{display:flex}
   .stages{gap:10px}
   .play{left:50%;transform:translateX(-50%);top:calc(96px + env(safe-area-inset-top,0px))}
 }
@@ -163,7 +150,7 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
 .loader .pct{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--f-title);font-size:2.2rem;font-weight:500;font-variant-numeric:tabular-nums}
 .loader .pct small{font-size:.9rem;margin-left:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion: reduce){#bg{animation:none}.title h1 span{animation:none}}
+@media (prefers-reduced-motion: reduce){#bg img{transition:none}.title h1 span{animation:none}}
 </style>
 </head>
 <body>
@@ -177,13 +164,11 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
   </symbol>
 </svg>
 
-<canvas class="full" id="bg" aria-hidden="true"></canvas>
+<div id="bg" aria-hidden="true"><img alt=""><img alt=""><img alt=""><img alt=""><img class="on" src="images/home/5-building.webp" alt="" fetchpriority="high"></div>
 <div class="shade"></div>
-<canvas class="full" id="fx" aria-hidden="true" hidden></canvas>
 
 <div class="loader" id="loader" aria-hidden="true">
   <svg viewBox="0 0 713 824"><use href="#psp-logo"/></svg>
-  <div class="pct"><span id="pct">0</span><small>%</small></div>
 </div>
 
 <main class="ui" id="ui">
@@ -191,10 +176,9 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
     <a class="mark" href="./"><svg viewBox="0 0 713 824" aria-hidden="true"><use href="#psp-logo"/></svg><span>Prime Spatial Plan</span></a>
     <nav class="pills" aria-label="Menu">
       <a class="pill draw" href="planner.html" data-en="Draw">Зурах</a>
-      <a class="pill opt" href="plans.html" data-en="Plans">Бэлэн зураг</a>
+      <a class="pill opt" href="plans.html" data-en="Houses">Бэлэн хаус</a>
       <a class="pill opt" href="studio.html" data-en="Studio">Студи</a>
       <a class="pill opt" href="projects.html" data-en="Projects">Төслүүд</a>
-      <button class="pill theme-btn" type="button" id="themeBtn" aria-label="Цайвар / бараан горим" data-en-aria="Light / dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
       <span class="pill lang" role="group" aria-label="Хэл / Language">
         <button type="button" data-lang="mn" aria-pressed="true">МН</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -208,28 +192,25 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
 
   <div class="portal-wrap">
     <div class="portal-head"><span data-en="Next">Дараах</span><b id="nextName"></b></div>
-    <button class="portal" id="portal" type="button" aria-describedby="nextName"><canvas id="pv" aria-hidden="true"></canvas></button>
-    <div class="gap"></div>
-    <button class="enter" id="enter" type="button"><i aria-hidden="true"></i><span data-en="Enter">Орох</span></button>
+    <button class="portal" id="portal" type="button" aria-describedby="nextName"><img id="pv" alt=""></button>
   </div>
 
   <div class="title" aria-live="polite">
     <p id="tagline"></p>
     <p class="mdesc" id="mdesc"></p>
     <h1 id="title"></h1>
+    <div class="ctas m"><a class="pill cta-main" href="plans.html" data-en="See ready-made houses">Бэлэн хаус үзэх</a><a class="pill" href="studio.html#contact" data-en="Start your project">Төслөө эхлүүлэх</a></div>
   </div>
 
   <aside class="panel">
     <dl id="facts"></dl>
-    <a class="pill solid cta" id="cta" href="studio.html#contact" hidden data-en="Start your project →">Төслөө эхлүүлэх →</a>
+    <div class="ctas"><a class="pill cta-main" href="plans.html" data-en="See ready-made houses">Бэлэн хаус үзэх</a><a class="pill" href="studio.html#contact" data-en="Start your project">Төслөө эхлүүлэх</a></div>
   </aside>
 </main>
 
 <p class="sr">Prime Spatial Plan — амины орон сууц, таунхаус, орон сууцны барилгын зураг төсөл. Газар, санаа, эскиз, зураг төсөл, барилга.</p>
 
-<script src="assets/model.js?v=2"></script>
-<script src="assets/scenes.js?v=23"></script>
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=23"></script>
 <script>
 (function(){
   var P = PSP;
@@ -250,45 +231,24 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
             en:'From the agreed design we prepare plans, elevations, sections and engineering to code, as a buildable drawing set.'} },
     { short:{mn:'Барилга',en:'Building'}, full:{mn:'Барилга бодит болох нь',en:'The building takes shape'},
       desc:{mn:'Зураг төслийн дагуу барилга баригдаж, зохиогчийн хяналтаар төсөлтэй нийцэж буй эсэхийг газар дээр нь шалгана.',
-            en:'The building is built from the drawings, and our designer supervision checks on site that it follows the design.'}, cta:true }
+            en:'The building is built from the drawings, and our designer supervision checks on site that it follows the design.'} }
   ];
   var N = STAGES.length;
   function pad(n){ return (n<10?'0':'')+n; }
 
-  var PAINT=PSPScenes.PAINT;
-
-
-  /* ---------- rendering (scenes painted on demand and cached) ---------- */
-  var bg=document.getElementById('bg'), fx=document.getElementById('fx'), pv=document.getElementById('pv'),
-      scenes=[], cur=0, busy=false, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function dims(){ var d=Math.min(window.devicePixelRatio||1,1.5), w=innerWidth*d, h=innerHeight*d, cap=Math.sqrt(1800000/(w*h));
-    if(cap<1){ w*=cap; h*=cap; } return {w:Math.round(w), h:Math.round(h)}; }
-  function scene(i){ return PSPScenes.scene(i); } /* shared, theme-aware cache */
-  function blit(canvas,src,cssW,cssH){
-    var d=Math.min(window.devicePixelRatio||1,1.5); canvas.width=Math.round(cssW*d); canvas.height=Math.round(cssH*d);
-    var ctx=canvas.getContext('2d'), sc=Math.max(canvas.width/src.width,canvas.height/src.height),
-        w=src.width*sc, h=src.height*sc; ctx.drawImage(src,(canvas.width-w)/2,(canvas.height-h)*.55,w,h);
-  }
-  function drawBg(){ blit(bg,scene(cur),innerWidth,innerHeight); }
-  /* the portal shows a close crop of the next sheet's drawing, slightly lifted, so it reads against the board */
-  var RENDERS={1:1,2:1,3:1,4:1}; /* clay model and night render keep their own colours; drawing sheets preview as printed paper */
-  function portalBlit(src,idx){
-    var r=pv.getBoundingClientRect(); if(!r.width) return;
-    var d=Math.min(window.devicePixelRatio||1,1.5); pv.width=Math.round(r.width*d); pv.height=Math.round(r.height*d);
-    var ctx=pv.getContext('2d'), port=src.width<src.height, zoom=port?1.5:2.1,
-        cw=src.width/zoom, ch=cw*pv.height/pv.width; if(ch>src.height){ ch=src.height; cw=ch*pv.width/pv.height; }
-    var cx=src.width*(port?.5:.57), cy=src.height*(port?.62:.47),
-        sx=Math.max(0,Math.min(src.width-cw,cx-cw/2)), sy=Math.max(0,Math.min(src.height-ch,cy-ch/2));
-    ctx.filter=(RENDERS[idx]||document.documentElement.getAttribute('data-theme')!=='light')?'brightness(1.15) contrast(1.05)':'invert(1) hue-rotate(180deg) brightness(.97) contrast(1.15)';
-    ctx.drawImage(src,sx,sy,cw,ch,0,0,pv.width,pv.height); ctx.filter='none';
-  }
-  function drawPortal(){ portalBlit(scene((cur+1)%N),(cur+1)%N); }
-  function warm(){ var i=0; (function step(){ if(i<N){ scene(i++); setTimeout(step,60); } })(); }
-  addEventListener('psp-theme',function(){ if(!busy) drawBg(); drawPortal(); warm(); });
+  /* ---------- one building through five stages: photographs of the same model (rendered from the studio's Revit kindergarten) ---------- */
+  var IMGS=['1-site','2-massing','3-model','4-drawing','5-building'].map(function(n){ return 'images/home/'+n+'.webp'; });
+  var LIGHT={1:1,2:1,3:1}; /* pale model photographs take dark text */
+  var layers=[].slice.call(document.querySelectorAll('#bg img')), pv=document.getElementById('pv'), cur=N-1, /* open on the finished building, then walk through from the site */ busy=false,
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, seen={};
+  function load(i){ i=(i+N)%N; if(!seen[i]){ var im=new Image(); im.src=IMGS[i]; seen[i]=im.decode?im.decode().catch(function(){}):Promise.resolve(); } return seen[i]; }
+  function tone(){ document.documentElement.classList.toggle('scene-light', !!LIGHT[cur]); }
+  function show(i){ layers.forEach(function(l,k){ l.classList.toggle('on',k===i); }); if(!layers[i].getAttribute('src')) layers[i].src=IMGS[i]; }
+  function drawPortal(){ var k=(cur+1)%N; load(k).then(function(){ pv.src=IMGS[k]; }); }
 
   /* ---------- UI text ---------- */
   var stagesEl=document.getElementById('stages'), titleEl=document.getElementById('title'), tagEl=document.getElementById('tagline'),
-      factsEl=document.getElementById('facts'), nextEl=document.getElementById('nextName'), ctaEl=document.getElementById('cta'),
+      factsEl=document.getElementById('facts'), nextEl=document.getElementById('nextName'),
       mdesc=document.getElementById('mdesc');
   function fitTitle(){
     titleEl.style.fontSize=''; var max=innerWidth>860?innerWidth*.56:innerWidth-40, w=titleEl.scrollWidth;
@@ -311,74 +271,49 @@ canvas.full{position:fixed;inset:0;width:100%;height:100%;display:block}
     [[{mn:'Алхам',en:'Step'},{mn:pad(cur+1)+' / '+N,en:pad(cur+1)+' / '+N}],[{mn:'Тайлбар',en:'What we do'},s.desc]].forEach(function(f){
       var d=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd');
       dt.textContent=P.t(f[0]); dd.textContent=P.t(f[1]); d.appendChild(dt); d.appendChild(dd); factsEl.appendChild(d); });
-    ctaEl.hidden=!s.cta;
     fitTitle();
   }
 
-  /* ---------- transitions: the model itself moves, like a recording — the land turns into a building floor by floor ---------- */
-  var SS=PSPScenes.STATES, shownSt=SS[0], playing=!reduce, timer=null;
-  function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
-  function sceneTone(st){ var lt=document.documentElement.getAttribute('data-theme')==='light'; document.documentElement.classList.toggle('scene-light', lt&&((st.clay||0)>.5||(st.paper||0)>.5||(st.rv||0)>.5)); }
-  addEventListener('psp-theme', function(){ sceneTone(SS[cur]); });
-  function live(st){ var s=PSPScenes.dims(); if(bg.width!==s.w||bg.height!==s.h){ bg.width=s.w; bg.height=s.h; }
-    PSPScenes.render(bg.getContext('2d'),s.w,s.h,st,s.w/innerWidth); }
+  /* ---------- transitions: cross-fade between photographs of the same view ---------- */
+  var playing=!reduce, timer=null;
   function go(target,auto){
     target=(target+N)%N;
     if(!auto) stopPlay();
     if(busy||target===cur) return;
-    if(reduce){ cur=target; shownSt=SS[cur]; drawBg(); drawPortal(); renderText(false); sceneTone(shownSt); return; }
     busy=true;
-    var from=shownSt, to=SS[target], grow=Math.abs(to.build-from.build)>.5||Math.abs(to.explode-from.explode)>.5,
-        dur=grow?3400:1700, t0=performance.now();
-    if(titleEl.firstChild) titleEl.firstChild.animate([{opacity:1},{opacity:0,transform:'translateY(-20%)',filter:'blur(10px)'}],{duration:450,fill:'forwards'});
-    var swapped=false;
-    (function frame(now){
-      var t=Math.min(1,(now-t0)/dur), e=ease(t), st=PSPScenes.lerp(from,to,e);
-      st.build=from.build+(to.build-from.build)*(grow?Math.min(1,t*1.08):e);   /* floors appear one after another */
-      live(st);
-      if(!swapped&&t>.45){ swapped=true; cur=target; renderText(true); sceneTone(to); }
-      if(t<1){ requestAnimationFrame(frame); return; }
-      shownSt=to; drawBg(); drawPortal(); busy=false; schedule();
-    })(t0);
+    load(target).then(function(){
+      cur=target; show(cur); tone(); renderText(!reduce); drawPortal(); load(cur+1);
+      setTimeout(function(){ busy=false; schedule(); }, reduce?0:900);
+    });
   }
   /* autoplay through the steps until the visitor takes over */
   var playBtn=document.getElementById('play');
-  function schedule(){ clearTimeout(timer); if(playing) timer=setTimeout(function(){ go(cur+1,true); },4200); }
+  function schedule(){ clearTimeout(timer); if(playing) timer=setTimeout(function(){ go(cur+1,true); },5200); }
   function setPlayUI(){ if(!playBtn) return; playBtn.setAttribute('aria-pressed',playing?'true':'false');
     playBtn.querySelector('span').textContent=P.lang==='en'?(playing?'Pause':'Play'):(playing?'Зогсоох':'Тоглуулах'); playBtn.querySelector('i').textContent=playing?'❚❚':'▶'; }
   function stopPlay(){ if(!playing) return; playing=false; clearTimeout(timer); setPlayUI(); }
   if(playBtn) playBtn.onclick=function(e){ e.stopPropagation(); playing=!playing; setPlayUI(); if(playing) go(cur+1,true); else clearTimeout(timer); };
   P.on(setPlayUI);
   document.getElementById('portal').onclick=function(){ go(cur+1); };
-  document.getElementById('enter').onclick=function(){ go(cur+1); };
   addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowDown') go(cur+1); if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(cur-1); });
   var acc=0, lastWheel=0;
   addEventListener('wheel',function(e){ var now=Date.now(); if(now-lastWheel>500) acc=0; lastWheel=now; acc+=e.deltaY;
     if(Math.abs(acc)>80){ go(acc>0?cur+1:cur-1); acc=0; } },{passive:true});
   var ty0=null; addEventListener('touchstart',function(e){ ty0=e.touches[0].clientY; },{passive:true});
   addEventListener('touchend',function(e){ if(ty0===null) return; var dy=ty0-e.changedTouches[0].clientY; if(Math.abs(dy)>60) go(dy>0?cur+1:cur-1); ty0=null; },{passive:true});
-  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ PSPScenes.clear(); drawBg(); drawPortal(); fitTitle(); warm(); },200); });
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(fitTitle,150); });
 
-  /* ---------- boot: paint the first two scenes while the counter runs ---------- */
+  /* ---------- boot ---------- */
   P.on(function(){ renderText(false); });
-  drawBg();
-  var arrived=false; try{ arrived=sessionStorage.getItem('psp-enter')!==null; sessionStorage.removeItem('psp-enter'); }catch(x){}
-  var dur=arrived?350:1300;
-  var pct=document.getElementById('pct'), shown=0, start=performance.now(), second=false;
-  function count(){
-    var t=Math.min(1,(performance.now()-start)/dur); shown=Math.round(100*(1-Math.pow(1-t,3)));
-    pct.textContent=shown;
-    if(!second&&shown>40){ scene(1); second=true; }
-    if(t>=1){
-      document.getElementById('loader').classList.add('done');
-      document.getElementById('ui').classList.add('on');
-      P.init(); renderText(true); drawPortal(); warm(); setPlayUI(); schedule(); sceneTone(SS[cur]);
-      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitTitle);
-      return;
-    }
-    requestAnimationFrame(count);
+  show(cur); tone();
+  function start(){
+    document.getElementById('loader').classList.add('done');
+    document.getElementById('ui').classList.add('on');
+    P.init(); renderText(!reduce); drawPortal(); setPlayUI(); schedule();
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitTitle);
   }
-  requestAnimationFrame(count);
+  var started=false; function once(){ if(!started){ started=true; start(); } }
+  load(cur).then(once); setTimeout(once,2500);
 })();
 </script>
 </body>
